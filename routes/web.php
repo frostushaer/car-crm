@@ -9,6 +9,7 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () { return view('dashboard'); })->name('dashboard');
+    Route::resource('branches', \App\Http\Controllers\Admin\BranchController::class)->except(['show', 'destroy']);
     Route::view('/customers', 'placeholder', ['title' => 'Customers'])->name('customers.index');
     Route::view('/documents', 'placeholder', ['title' => 'Documents'])->name('documents.index');
     Route::view('/vehicles', 'placeholder', ['title' => 'Vehicles'])->name('vehicles.index');
@@ -17,7 +18,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/assignments', 'placeholder', ['title' => 'Assignments'])->name('assignments.index');
     Route::view('/reports', 'placeholder', ['title' => 'Reports'])->name('reports.index');
     Route::view('/notifications', 'placeholder', ['title' => 'Notifications'])->name('notifications.index');
-    Route::view('/settings', 'placeholder', ['title' => 'Settings'])->name('settings.index');
+    Route::view('/settings', 'settings.company', ['title' => 'Settings'])->name('settings.index');
 });
 
 Route::middleware('auth')->group(function () {

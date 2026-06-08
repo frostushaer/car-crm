@@ -3,10 +3,24 @@
         <iconify-icon icon="radix-icons:cross-2"></iconify-icon>
     </button>
     <div>
-        <a href="{{ route('dashboard') }}" class="sidebar-logo">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="site logo" class="light-logo">
-            <img src="{{ asset('assets/images/logo-light.png') }}" alt="site logo" class="dark-logo">
-            <img src="{{ asset('assets/images/logo-icon.png') }}" alt="site logo" class="logo-icon">
+        <style>
+            .sidebar-logo div.dark-logo { display: none; }
+            [data-theme=dark] .sidebar-logo div.dark-logo { display: block; }
+            [data-theme=dark] .sidebar-logo div.light-logo { display: none; }
+            .sidebar.active .sidebar-logo div.light-logo, .sidebar.active .sidebar-logo div.dark-logo { display: none; }
+            .sidebar-logo h6.logo-icon { display: none; }
+            .sidebar.active .sidebar-logo h6.logo-icon { display: block; }
+        </style>
+        <a href="{{ route('dashboard') }}" class="sidebar-logo text-decoration-none text-start py-3">
+            <div class="light-logo">
+                <h6 class="text-dark mb-0 fw-bold">HORVAT SMASH</h6>
+                <h6 class="text-danger mb-0 fw-bold">REPAIRS</h6>
+            </div>
+            <div class="dark-logo">
+                <h6 class="text-white mb-0 fw-bold">HORVAT SMASH</h6>
+                <h6 class="text-danger mb-0 fw-bold">REPAIRS</h6>
+            </div>
+            <h6 class="text-danger mb-0 fw-bold logo-icon text-center w-100">HS</h6>
         </a>
     </div>
     <div class="sidebar-menu-area">
@@ -17,6 +31,12 @@
                 <a href="{{ route('dashboard') }}">
                     <iconify-icon icon="solar:home-smile-angle-outline" class="menu-icon"></iconify-icon>
                     <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('branches.index') }}">
+                    <iconify-icon icon="solar:buildings-2-outline" class="menu-icon"></iconify-icon>
+                    <span>Branches</span>
                 </a>
             </li>
             <li>

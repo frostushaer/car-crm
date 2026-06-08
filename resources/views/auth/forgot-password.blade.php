@@ -15,6 +15,10 @@
         <div class="auth-right py-32 px-24 d-flex flex-column justify-content-center">
             <div class="max-w-464-px mx-auto w-100">
                 <div>
+                    <a href="{{ route('dashboard') }}" class="mb-40 d-block text-decoration-none text-start">
+                        <h3 class="text-dark mb-0 fw-bold">HORVAT SMASH</h3>
+                        <h3 class="text-danger mb-0 fw-bold">REPAIRS</h3>
+                    </a>
                     <h4 class="mb-12">Forgot Password</h4>
                     <p class="mb-32 text-secondary-light text-lg">Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.</p>
                 </div>
