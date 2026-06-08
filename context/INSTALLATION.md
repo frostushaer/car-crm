@@ -6,20 +6,20 @@ Ensure the following are installed:
 
 - PHP 8.2 or later
 - Composer
-- MySQL 8+
+- SQLite (local development)
 - Node.js 18+ and npm
 - Git
 
-## Step 1 - Create Laravel Project
+## Step 1 - Clone Project
 
 ```bash
-composer create-project laravel/laravel car-rental-crm
+git clone https://github.com/frostushaer/car-crm.git
 ```
 
 ## Step 2 - Enter Project
 
 ```bash
-cd car-rental-crm
+cd car-crm
 ```
 
 ## Step 3 - Configure Environment

@@ -25,7 +25,7 @@ Car Rental CRM is a Laravel-based internal admin system for managing customer re
 ## Recommended Project Structure
 
 ```txt
-car-rental-crm/
+car-crm/
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/

@@ -62,7 +62,7 @@ Steps:
 
 1. Finalize all context documents
 2. Create Laravel project
-3. Configure MySQL connection
+3. Configure SQLite connection
 4. Set up authentication
 5. Set up base admin layout
 6. Create shared styles and dashboard shell
@@ -156,7 +156,7 @@ Steps:
 3. Improve validation coverage
 4. Add QA pass
 5. Prepare AWS or DigitalOcean deployment
-6. Finalize storage configuration [file:1]
+6. Finalize storage configuration
 
 ## Immediate Next Step
 
@@ -167,16 +167,16 @@ Review requirements and create the implementation plan for Phase 1 - Foundation 
 ### Session 1 - Context Setup
 
 - Laravel confirmed from source quotation as backend framework.
-- MySQL confirmed from source quotation as database.
+- SQLite selected as the baseline development database for this repository.
 - Bootstrap confirmed from source quotation as frontend styling direction.
 - Multi-branch context identified from questionnaire: Sydney and Brisbane.
-- First feature spec created: `context/feature-specs/01-foundation-layout.md`. [file:1][file:2]
+- Planned first feature spec: `context/feature-specs/01-foundation-layout.md` (add file to repo when available).
 
 ## Notes
 
-- The business operates across Sydney and Brisbane with vehicle counts noted in the questionnaire. [file:2]
-- The required reports include revenue, vehicle utilization, and booking-related reporting. [file:2]
-- The quotation confirms modules for customer registration, document verification, vehicle availability, agreement submission, car assignment, data management, and notifications. [file:1]
+- The business operates across Sydney and Brisbane with vehicle counts noted in the questionnaire.
+- The required reports include revenue, vehicle utilization, and booking-related reporting.
+- The quotation confirms modules for customer registration, document verification, vehicle availability, agreement submission, car assignment, data management, and notifications.
 
 ## Rules Reminder
 
