@@ -27,7 +27,7 @@ Phase 1 (Foundation/Auth) is complete. The application now has a secure admin da
 
 ## In Progress
 
-- Planning the Phase 2 (Core Master Data) implementation.
+- Phase 2 (Core Master Data): Implemented Branch CRUD UI. Customers and Vehicles modules are next.
 
 ## Open Questions
 

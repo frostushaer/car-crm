@@ -15,8 +15,9 @@
         <div class="auth-right py-32 px-24 d-flex flex-column justify-content-center">
             <div class="max-w-464-px mx-auto w-100">
                 <div>
-                    <a href="{{ route('dashboard') }}" class="mb-40 max-w-290-px">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
+                    <a href="{{ route('dashboard') }}" class="mb-40 d-block text-decoration-none text-start">
+                        <h3 class="text-dark mb-0 fw-bold">HORVAT SMASH</h3>
+                        <h3 class="text-danger mb-0 fw-bold">REPAIRS</h3>
                     </a>
                     <h4 class="mb-12">Confirm Password</h4>
                     <p class="mb-32 text-secondary-light text-lg">This is a secure area of the application. Please confirm your password before continuing.</p>
