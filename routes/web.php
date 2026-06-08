@@ -10,7 +10,7 @@ Route::get('/', function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () { return view('dashboard'); })->name('dashboard');
     Route::resource('branches', \App\Http\Controllers\Admin\BranchController::class)->except(['show', 'destroy']);
-    Route::view('/customers', 'placeholder', ['title' => 'Customers'])->name('customers.index');
+    Route::resource('customers', \App\Http\Controllers\Admin\CustomerController::class)->except(['destroy']);
     Route::view('/documents', 'placeholder', ['title' => 'Documents'])->name('documents.index');
     Route::view('/vehicles', 'placeholder', ['title' => 'Vehicles'])->name('vehicles.index');
     Route::view('/bookings', 'placeholder', ['title' => 'Bookings'])->name('bookings.index');
