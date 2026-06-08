@@ -2,15 +2,15 @@
 
 ## Current Phase
 
-Phase 1 - Foundation Layout and Auth
+Phase 2 - Core Master Data
 
 ## Current Goal
 
-Begin building the CRM modules from scratch on top of the fresh Laravel + Sneat template installation, using SQLite as the database.
+Begin building the Customer, Branch, and Vehicle foundations now that the base layout and authentication are complete.
 
 ## Project Status
 
-Fresh Laravel application with Sneat UI template is set up in the workspace root. Ready to start Phase 1 (Foundation/Auth) implementation.
+Phase 1 (Foundation/Auth) is complete. The application now has a secure admin dashboard shell using the Sneat UI template, an integrated Laravel Breeze authentication flow, and initial SQLite database schema for users and branches.
 
 ## Completed
 
@@ -19,10 +19,15 @@ Fresh Laravel application with Sneat UI template is set up in the workspace root
 - Set up fresh Laravel project in the workspace root.
 - Integrated Sneat template for the admin dashboard frontend.
 - Updated architecture context and configuration to use SQLite.
+- Installed Laravel Breeze and successfully integrated its backend with the Sneat frontend template to avoid mixing Bootstrap and Tailwind.
+- Created `branches` database table and seeded Sydney/Brisbane data.
+- Added `branch_id` and `role` to the `users` table and created an initial Admin user.
+- Configured dynamic sidebar navigation based on the feature spec.
+- Set up routing and placeholder views for upcoming modules (Customers, Vehicles, Bookings, etc.).
 
 ## In Progress
 
-- Planning the initial CRM logic (auth shell, branches).
+- Planning the Phase 2 (Core Master Data) implementation.
 
 ## Open Questions
 
@@ -160,7 +165,7 @@ Steps:
 
 ## Immediate Next Step
 
-Review requirements and create the implementation plan for Phase 1 - Foundation Layout, Branches, and Auth.
+Review requirements and create the feature spec for Phase 2 - Core Master Data.
 
 ## Session Notes
 
