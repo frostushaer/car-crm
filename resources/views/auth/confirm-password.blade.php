@@ -1,27 +1,73 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
+<!-- meta tags and other links -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
+<x-head/>
 
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
+<body>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+    <section class="auth bg-base d-flex flex-wrap">
+        <div class="auth-left d-lg-block d-none">
+            <div class="d-flex align-items-center flex-column h-100 justify-content-center">
+                <img src="{{ asset('assets/images/auth/auth-img.png') }}" alt="" class="w-100 h-100" style="object-fit: cover;">
+            </div>
         </div>
+        <div class="auth-right py-32 px-24 d-flex flex-column justify-content-center">
+            <div class="max-w-464-px mx-auto w-100">
+                <div>
+                    <a href="{{ route('dashboard') }}" class="mb-40 max-w-290-px">
+                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
+                    </a>
+                    <h4 class="mb-12">Confirm Password</h4>
+                    <p class="mb-32 text-secondary-light text-lg">This is a secure area of the application. Please confirm your password before continuing.</p>
+                </div>
+                
+                <form method="POST" action="{{ route('password.confirm') }}">
+                    @csrf
+                    
+                    <div class="mb-20">
+                        <div class="position-relative ">
+                            <div class="icon-field">
+                                <span class="icon top-50 translate-middle-y">
+                                    <iconify-icon icon="solar:lock-password-outline"></iconify-icon>
+                                </span>
+                                <input type="password" name="password" class="form-control h-56-px bg-neutral-50 radius-12 @error('password') is-invalid @enderror" id="your-password" placeholder="Password" required autocomplete="current-password" autofocus>
+                            </div>
+                            <span class="toggle-password ri-eye-line cursor-pointer position-absolute end-0 top-50 translate-middle-y me-16 text-secondary-light" data-toggle="#your-password"></span>
+                        </div>
+                        @error('password')
+                            <span class="text-danger text-sm">{{ $message }}</span>
+                        @enderror
+                    </div>
 
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
+                    <button type="submit" class="btn btn-primary text-sm btn-sm px-12 py-16 w-100 radius-12 mt-32"> Confirm </button>
+                </form>
+            </div>
         </div>
-    </form>
-</x-guest-layout>
+    </section>
+
+@php
+        $script = '<script>
+            // ================== Password Show Hide Js Start ==========
+            function initializePasswordToggle(toggleSelector) {
+                $(toggleSelector).on("click", function() {
+                    $(this).toggleClass("ri-eye-off-line");
+                    var input = $($(this).attr("data-toggle"));
+                    if (input.attr("type") === "password") {
+                        input.attr("type", "text");
+                    } else {
+                        input.attr("type", "password");
+                    }
+                });
+            }
+            // Call the function
+            initializePasswordToggle(".toggle-password");
+            // ========================= Password Show Hide Js End ===========================
+        </script>';
+@endphp
+
+<x-script script="{!! $script !!}" />
+
+</body>
+
+</html>

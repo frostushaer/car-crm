@@ -8,15 +8,16 @@
 
     <section class="auth bg-base d-flex flex-wrap">
         <div class="auth-left d-lg-block d-none">
-            <div class="d-flex align-items-center flex-column h-100 justify-content-center">
-                <img src="{{ asset('assets/images/auth/auth-img.png') }}" alt="">
+            <div class="h-100 w-100">
+                <img src="{{ asset('assets/images/auth/auth-img.png') }}" alt="" class="w-100 h-100" style="object-fit: cover;">
             </div>
         </div>
         <div class="auth-right py-32 px-24 d-flex flex-column justify-content-center">
             <div class="max-w-464-px mx-auto w-100">
                 <div>
-                    <a href="{{ url('/') }}" class="mb-40 max-w-290-px">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
+                    <a href="{{ url('/') }}" class="mb-40 d-block text-decoration-none text-start">
+                        <h3 class="text-dark mb-0 fw-bold">HORVAT SMASH</h3>
+                        <h3 class="text-danger mb-0 fw-bold">REPAIRS</h3>
                     </a>
                     <h4 class="mb-12">Sign In to your Account</h4>
                     <p class="mb-32 text-secondary-light text-lg">Welcome back! please enter your detail</p>
@@ -62,27 +63,25 @@
         </div>
     </section>
 
-@php
-        $script = '<script>
-            // ================== Password Show Hide Js Start ==========
-            function initializePasswordToggle(toggleSelector) {
-                $(toggleSelector).on("click", function() {
-                    $(this).toggleClass("ri-eye-off-line");
-                    var input = $($(this).attr("data-toggle"));
-                    if (input.attr("type") === "password") {
-                        input.attr("type", "text");
-                    } else {
-                        input.attr("type", "password");
-                    }
-                });
-            }
-            // Call the function
-            initializePasswordToggle(".toggle-password");
-            // ========================= Password Show Hide Js End ===========================
-        </script>';
-@endphp
-
 <x-script />
+
+<script>
+    // ================== Password Show Hide Js Start ==========
+    function initializePasswordToggle(toggleSelector) {
+        $(toggleSelector).on("click", function() {
+            $(this).toggleClass("ri-eye-off-line");
+            var input = $($(this).attr("data-toggle"));
+            if (input.attr("type") === "password") {
+                input.attr("type", "text");
+            } else {
+                input.attr("type", "password");
+            }
+        });
+    }
+    // Call the function
+    initializePasswordToggle(".toggle-password");
+    // ========================= Password Show Hide Js End ===========================
+</script>
 
 </body>
 
