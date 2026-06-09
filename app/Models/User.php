@@ -11,6 +11,10 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'Admin';
+    public const ROLE_MANAGER = 'Location Manager';
+    public const ROLE_STAFF = 'Staff';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -54,6 +58,29 @@ class User extends Authenticatable
 
     public function isAdmin()
     {
-        return $this->role === 'admin';
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isLocationManager()
+    {
+        return $this->role === self::ROLE_MANAGER;
+    }
+
+    public function isStaff()
+    {
+        return $this->role === self::ROLE_STAFF;
+    }
+
+    public function canAccessBranch($branchId)
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+        return $this->branch_id == $branchId;
+    }
+
+    public function auditLogs()
+    {
+        return $this->hasMany(AuditLog::class);
     }
 }

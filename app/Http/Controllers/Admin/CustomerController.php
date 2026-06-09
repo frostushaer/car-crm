@@ -50,10 +50,7 @@ class CustomerController extends Controller
     public function store(StoreCustomerRequest $request)
     {
         $data = $request->validated();
-        
-        if (auth()->user()->role !== 'Admin') {
-            $data['branch_id'] = auth()->user()->branch_id;
-        }
+        $data = \App\Support\Access\BranchAccess::sanitizeInput($data);
 
         $data['created_by'] = auth()->id();
         $data['updated_by'] = auth()->id();
@@ -65,10 +62,7 @@ class CustomerController extends Controller
 
     public function show(Customer $customer)
     {
-        // Enforce branch visibility
-        if (auth()->user()->role !== 'Admin' && $customer->branch_id !== auth()->user()->branch_id) {
-            abort(403);
-        }
+        \App\Support\Access\BranchAccess::enforce($customer->branch_id);
 
         $customer->load(['branch', 'creator', 'updater']);
         return view('admin.customers.show', compact('customer'));
@@ -76,10 +70,7 @@ class CustomerController extends Controller
 
     public function edit(Customer $customer)
     {
-        // Enforce branch visibility
-        if (auth()->user()->role !== 'Admin' && $customer->branch_id !== auth()->user()->branch_id) {
-            abort(403);
-        }
+        \App\Support\Access\BranchAccess::enforce($customer->branch_id);
 
         $branches = [];
         if (auth()->user()->role === 'Admin') {
@@ -91,16 +82,10 @@ class CustomerController extends Controller
 
     public function update(UpdateCustomerRequest $request, Customer $customer)
     {
-        // Enforce branch visibility
-        if (auth()->user()->role !== 'Admin' && $customer->branch_id !== auth()->user()->branch_id) {
-            abort(403);
-        }
+        \App\Support\Access\BranchAccess::enforce($customer->branch_id);
 
         $data = $request->validated();
-        
-        if (auth()->user()->role !== 'Admin') {
-            unset($data['branch_id']); // Cannot change branch unless Admin
-        }
+        $data = \App\Support\Access\BranchAccess::sanitizeInput($data);
 
         $data['updated_by'] = auth()->id();
 

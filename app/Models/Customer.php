@@ -54,10 +54,20 @@ class Customer extends Model
      */
     public function scopeForUserBranch(Builder $query, User $user)
     {
-        if ($user->role !== 'Admin' && $user->branch_id) {
+        if (!$user->isAdmin() && $user->branch_id) {
             return $query->where('branch_id', $user->branch_id);
         }
         
         return $query;
+    }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(CustomerDocument::class);
     }
 }

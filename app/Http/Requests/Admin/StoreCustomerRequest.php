@@ -8,12 +8,11 @@ class StoreCustomerRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // Auth handled by route middleware
+        return true;
     }
 
     public function rules(): array
     {
-        // Branch validation: allow explicit branch ID or fall back to user's branch
         $rules = [
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -29,8 +28,7 @@ class StoreCustomerRequest extends FormRequest
             'notes' => 'nullable|string',
         ];
 
-        // Only admins can freely pick a branch; others must stick to their branch or null initially if allowed.
-        if (auth()->user()->role === 'Admin') {
+        if (auth()->user()->isAdmin()) {
             $rules['branch_id'] = 'nullable|exists:branches,id';
         }
 

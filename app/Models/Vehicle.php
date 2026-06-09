@@ -76,15 +76,25 @@ class Vehicle extends Model
         return $this->belongsTo(Branch::class);
     }
 
+    public function vehicleAssignments()
+    {
+        return $this->hasMany(VehicleAssignment::class);
+    }
+
     /**
      * Scope a query to only include vehicles visible to the current user's branch.
      */
     public function scopeForUserBranch(Builder $query, User $user)
     {
-        if ($user->role !== 'Admin' && $user->branch_id) {
+        if (!$user->isAdmin() && $user->branch_id) {
             return $query->where('branch_id', $user->branch_id);
         }
         
         return $query;
+    }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
     }
 }
